@@ -53,12 +53,14 @@ public class VideoPlayerManager: ObservableObject {
             guard let self = self else { return }
 
             Task { @MainActor in
-                
+
                 self.progress = CMTimeGetSeconds(time)
 
-                if let duration = self.player.currentItem?.duration {
-                    self.duration = CMTimeGetSeconds(duration)
+                if let duration = self.player.currentItem?.duration.seconds,
+                   duration.isFinite {
+                    self.duration = duration
                 }
+
             }
         }
     }

@@ -17,13 +17,14 @@ struct PlayerControlsView: View {
             
             Slider(
                 value: $manager.progress,
-                in: 0...manager.duration
-            ) { editing in
-                
-                if !editing {
-                    manager.seek(to: manager.progress)
+                in: 0...(manager.duration > 0 ? manager.duration : 1),
+                onEditingChanged: { editing in
+                    if !editing {
+                        manager.seek(to: manager.progress)
+                    }
                 }
-            }
+            )
+            .disabled(manager.duration == 0)
             
             HStack(spacing: 40) {
                 
