@@ -31,6 +31,8 @@ public struct CustomVideoPlayer: View {
                 VStack {
                     Spacer()
                     PlayerControlsView(manager: manager)
+                        .background(Color.black.opacity(0.1))
+                        .zIndex(1)
                 }
 
             } else if case let .image(url) = source {
