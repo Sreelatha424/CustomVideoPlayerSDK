@@ -21,31 +21,26 @@ public struct CustomVideoPlayer: View {
 
         ZStack {
 
-            switch source {
-
-            case .video(let url):
+            if case let .video(url) = source {
 
                 PlayerView(player: manager.player)
                     .onAppear {
                         manager.loadVideo(url: url)
                     }
 
-            case .image(let url):
+                VStack {
+                    Spacer()
+                    PlayerControlsView(manager: manager)
+                }
+
+            } else if case let .image(url) = source {
 
                 AsyncImage(url: url) { image in
-                    image.resizable()
+                    image.resizable().scaledToFit()
                 } placeholder: {
                     ProgressView()
                 }
-            }
 
-            VStack {
-
-                Spacer()
-
-                PlayerControlsView(manager: manager)
-                    .background(Color.black.opacity(0.1))
-                    .zIndex(1)
             }
         }
     }
